@@ -9,10 +9,10 @@ board.speed("fastest")
 board.hideturtle()
 
 colors = ["red", "orange", "yellow", "lime", "cyan", "violet", "pink", "white"]
-for i in range(250):
+for i in range(900):
     board.color(colors[i % len(colors)])
     board.width(2)
-    board.forward(i * 2)
+    board.forward(i * 3)
     board.right(91)
     
 board.penup()
