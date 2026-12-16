@@ -1,95 +1,104 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>My Hobby's Organizer</title>
+  <title>My Text Fixer Tool</title>
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
 
   <style>
-    body { background:rgba(76, 166, 186, 0.617); }
-    h1, h3 { color: rgb(41, 49, 86); }
-    .box { background: white; color: rgb(157, 0, 225); }
+    body { background: #fff7e6; }
+    h1, h3 { color: #d35400; }
+    .box { background: white; color: #d35400; }
   </style>
 </head>
 
 <body>
 <div class="container py-4">
 
-  <h1 class="mb-1">My Hobby's Organizer</h1>
-  <p class="text-muted mb-4">Sort and label your daily tasks using JavaScript array methods!</p>
+  <h1 class="mb-1">My Text Fixer Tool</h1>
+  <p class="text-muted mb-4">Check types, convert values, find and replace words, and catch errors!</p>
 
 
   <div class="card mb-4">
     <div class="card-body">
-      <h3 class="card-title">Hobby's</h3>
-
-      <button class="btn btn-primary mr-2" onclick="sortAZ()">Sort A to Z</button>
-      <button class="btn btn-primary" onclick="sortZA()">Sort Z to A</button>
-
-      <div id="taskResult" class="box p-3 mt-3 rounded"></div>
+      <h3 class="card-title">What Type Is It?</h3>
+      <button class="btn btn-warning" onclick="checkTypes()">Check Data Types</button>
+      <div id="typeResult" class="box p-3 mt-3 rounded">Click the button to check the types!</div>
     </div>
   </div>
 
 
   <div class="card mb-4">
     <div class="card-body">
-      <h3 class="card-title">Hobby Timings</h3>
-
-      <button class="btn btn-primary mr-2" onclick="sortShortest()">Shortest First</button>
-      <button class="btn btn-primary" onclick="sortLongest()">Longest First</button>
-
-      <div id="timeResult" class="box p-3 mt-3 rounded"></div>
+      <h3 class="card-title">Convert Data Types</h3>
+      <button class="btn btn-warning" onclick="convertTypes()">Convert Values</button>
+      <div id="convertResult" class="box p-3 mt-3 rounded">Click the button to convert values!</div>
     </div>
   </div>
 
+
   <div class="card mb-4">
     <div class="card-body">
-      <h3 class="card-title">Label Every Task Time</h3>
+      <h3 class="card-title">Fix My Sentence</h3>
+      <p>Sentence: I like maths because maths is fun.</p>
+      <button class="btn btn-warning" onclick="replaceText()">Replace Word</button>
+      <div id="replaceResult" class="box p-3 mt-3 rounded">Click the button to replace a word!</div>
+    </div>
+  </div>
 
-      <button class="btn btn-primary" onclick="addLabel()">Add Minutes Label</button>
 
-      <div id="labelResult" class="box p-3 mt-3 rounded"></div>
+  <div class="card mb-4">
+    <div class="card-body">
+      <h3 class="card-title">Error Catcher</h3>
+      <button class="btn btn-warning" onclick="catchError()">Test Error Catcher</button>
+      <div id="errorResult" class="box p-3 mt-3 rounded">Click the button to test the error catcher!</div>
     </div>
   </div>
 
 </div>
 
 <script>
-  var tasks = ["Tennis", "Hockey", "Gaming", "Coding", "Football"];
-  var minutes = [55, 70, 45, 35, 90];
+  function checkTypes() {
+    var name = "Riya";
+    var score = 95;
+    var isReady = true;
 
-  document.getElementById("taskResult").innerHTML =
-    "Tasks: " + tasks;
-
-  document.getElementById("timeResult").innerHTML =
-    "Minutes needed: " + minutes;
-
-  document.getElementById("labelResult").innerHTML =
-    "Press the button above!";
-
-  function sortAZ() {
-    tasks.sort();
-    document.getElementById("taskResult").innerHTML = "A to Z: " + tasks;
+    document.getElementById("typeResult").innerHTML =
+      "Name: " + typeof name + "<br>" +
+      "Score: " + typeof score + "<br>" +
+      "Is Ready: " + typeof isReady;
   }
 
-  function sortZA() {
-    tasks.sort();
-    tasks.reverse();
-    document.getElementById("taskResult").innerHTML = "Z to A: " + tasks;
+  function convertTypes() {
+    var marksText = "88";
+    var marksNumber = Number(marksText);
+    var age = 12;
+    var ageText = String(age);
+
+    document.getElementById("convertResult").innerHTML =
+      '"88" as a number: ' + marksNumber + "<br>" +
+      "Type: " + typeof marksNumber + "<br><br>" +
+      "12 as text: " + ageText + "<br>" +
+      "Type: " + typeof ageText;
   }
 
-  function sortShortest() {
-    minutes.sort(function(a, b) { return a - b; });
-    document.getElementById("timeResult").innerHTML = "Shortest tasks first: " + minutes;
+  function replaceText() {
+    var sentence = "I like maths because maths is fun.";
+    var newSentence = sentence.replace("maths", "coding");
+
+    document.getElementById("replaceResult").innerHTML =
+      "Original: " + sentence + "<br><br>" +
+      "Fixed: " + newSentence;
   }
 
-  function sortLongest() {
-    minutes.sort(function(a, b) { return b - a; });
-    document.getElementById("timeResult").innerHTML = "Longest tasks first: " + minutes;
-  }
-
-  function addLabel() {
-    var labelledMinutes = minutes.map(function(time) { return time + " minutes"; });
-    document.getElementById("labelResult").innerHTML = "Labelled times: " + labelledMinutes;
+  function catchError() {
+    try {
+      var result = totalMarks + 10;
+      document.getElementById("errorResult").innerHTML = "Result: " + result;
+    }
+    catch(error) {
+      document.getElementById("errorResult").innerHTML =
+        "Oops! An error was caught: " + error.message;
+    }
   }
 </script>
 

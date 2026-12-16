@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Digital Zoo Manager</title>
+  <title>My Superhero Power Cards</title>
 
   <style>
     body {
@@ -29,47 +29,6 @@
       line-height: 1.6;
     }
 
-    #zoo {
-      width: 460px;
-      border: 4px double #0284c7;
-      border-radius: 16px;
-      background-color: #ffffff;
-      margin: 20px auto;
-      padding: 20px;
-      box-shadow: 0 10px 30px rgba(2, 132, 199, 0.06);
-    }
-
-    .zone {
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      margin-bottom: 16px;
-      padding: 16px;
-      background-color: #f8fafc;
-      text-align: left;
-      transition: all 0.35s ease;
-    }
-    
-    .zone:last-child {
-      margin-bottom: 0;
-    }
-
-    .zone h2 {
-      margin: 0 0 8px 0;
-      font-size: 1.25rem;
-      color: #0369a1;
-    }
-
-    .zone p {
-      margin: 0;
-      text-align: left;
-      color: #64748b;
-    }
-
-    .animal {
-      font-weight: 600;
-      color: #0284c7;
-    }
-
     button {
       background-color: #0284c7;
       color: #ffffff;
@@ -93,118 +52,115 @@
       transform: scale(0.98);
     }
 
-    #output {
-      width: 460px;
-      border-left: 5px solid #38bdf8;
-      border-top: 1px solid #e2e8f0;
-      border-right: 1px solid #e2e8f0;
-      border-bottom: 1px solid #e2e8f0;
-      border-radius: 8px;
+    .card-container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 25px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card {
       background-color: #ffffff;
-      margin: 25px auto;
+      border: 4px double #0284c7;
+      border-radius: 16px;
+      width: 240px;
       padding: 20px;
       text-align: left;
-      line-height: 1.7;
-      color: #334155;
-      box-sizing: border-box;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      box-shadow: 0 10px 30px rgba(2, 132, 199, 0.06);
+      transition: transform 0.3s ease;
     }
 
-    #output strong {
+    .hero-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .hero-name {
+      font-size: 22px;
+      font-weight: bold;
+      color: #0f172a;
+      margin: 0 0 12px 0;
+    }
+
+    .hero-power {
       color: #0369a1;
-    }
-
-    code {
+      font-weight: 600;
+      margin: 0 0 8px 0;
       background-color: #e0f2fe;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-family: Consolas, Monaco, monospace;
-      font-size: 0.9em;
-      color: #0369a1;
+      padding: 4px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      font-size: 14px;
+    }
+
+    .hero-mission {
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 8px 0 0 0;
     }
   </style>
 </head>
 
 <body>
 
-  <h1>My Digital Zoo Manager</h1>
+  <h1>My Superhero Power Cards</h1>
 
   <p>
-    Use JavaScript and the DOM to explore animals, zones, parent nodes,
-    child nodes, and sibling nodes.
+    Click the button to create superhero objects using JavaScript classes.
   </p>
 
-  <div id="zoo">
+  <button onclick="showHeroes()">Show Superheroes</button>
 
-    <div class="zone" id="tigerZone">
-      <h2>Tiger Enclosure</h2>
-      <p>Animal: <span class="animal">Bengal Tiger</span></p>
-    </div>
-
-    <div class="zone" id="koalaZone">
-      <h2>Koala Outpost</h2>
-      <p>Animal: <span class="animal">Koala</span></p>
-    </div>
-
-    <div class="zone" id="flamingoZone">
-      <h2>Flamingo Lagoon</h2>
-      <p>Animal: <span class="animal">Pink Flamingo</span></p>
-    </div>
-
-  </div>
-
-  <button onclick="manageZoo()">Manage Zoo</button>
-
-  <div id="output">
-    Zoo information will appear here.
-  </div>
+  <div class="card-container" id="heroCards"></div>
 
   <script>
-    function manageZoo() {
-      let zoo = document.getElementById("zoo");
-      let tigerZone = document.getElementById("tigerZone");
-      let koalaZone = document.getElementById("koalaZone");
-      let flamingoZone = document.getElementById("flamingoZone");
-      let output = document.getElementById("output");
+    class Superhero {
+      constructor(name, power, mission) {
+        this.name = name;
+        this.power = power;
+        this.mission = mission;
+      }
 
-      let parentNodeName = tigerZone.parentNode.id;
-      let firstChildZone = zoo.children[0].id;
-      let secondChildZone = zoo.children[1].id;
-      let nextSiblingZone = tigerZone.nextElementSibling.id;
-      let previousSiblingZone = flamingoZone.previousElementSibling.id;
+      describeHero() {
+        return "<div class='hero-card'>" +
+               "<p class='hero-name'>" + this.name + "</p>" +
+               "<p class='hero-power'>Power: " + this.power + "</p>" +
+               "<p class='hero-mission'><strong>Mission:</strong> " + this.mission + "</p>" +
+               "</div>";
+      }
+    }
 
-      let elementNodeType = tigerZone.nodeType;
-      let textNodeType = tigerZone.firstChild.nodeType;
+    function showHeroes() {
+      let hero1 = new Superhero(
+        "Batman 🦇",
+        "Martial arts & high-tech gadgets",
+        "Protect Gotham City from crime and corruption."
+      );
 
-      tigerZone.style.backgroundColor = "#e0f2fe";
-      tigerZone.style.borderColor = "#7dd3fc";
-      
-      koalaZone.style.backgroundColor = "#f0fdfa";
-      koalaZone.style.borderColor = "#99f6e4";
-      
-      flamingoZone.style.backgroundColor = "#eff6ff";
-      flamingoZone.style.borderColor = "#bfdbfe";
+      let hero2 = new Superhero(
+        "Peter Parker 🕷️",
+        "Spider-sense & web-slinging",
+        "Protect New York City while balancing normal high school life."
+      );
 
-      tigerZone.querySelector("h2").innerHTML = "Updated Tiger Enclosure 🐅";
-      koalaZone.querySelector("h2").innerHTML = "Updated Koala Outpost 🐨";
-      flamingoZone.querySelector("h2").innerHTML = "Updated Flamingo Lagoon 🦩";
+      let hero3 = new Superhero(
+        "Miles Morales ⚡",
+        "Bio-electricity & invisibility",
+        "Defend Brooklyn and prove he can carry the Spider-Man legacy."
+      );
 
-      output.innerHTML =
-        "<strong>DOM Tree Information:</strong><br>" +
-        "• Parent of Tiger Zone: <code>" + parentNodeName + "</code><br>" +
-        "• First child of Zoo: <code>" + firstChildZone + "</code><br>" +
-        "• Second child of Zoo: <code>" + secondChildZone + "</code><br><br>" +
+      let hero4 = new Superhero(
+        "Gwen Stacy 🕸️",
+        "Superhuman agility & dimensional travel",
+        "Keep the multiverse safe alongside her spider-allies."
+      );
 
-        "<strong>Sibling Node Information:</strong><br>" +
-        "• Next sibling of Tiger Zone: <code>" + nextSiblingZone + "</code><br>" +
-        "• Previous sibling of Flamingo Zone: <code>" + previousSiblingZone + "</code><br><br>" +
-
-        "<strong>Types of Nodes:</strong><br>" +
-        "• Tiger Zone element node type: <code>" + elementNodeType + "</code><br>" +
-        "• Tiger Zone first child text node type: <code>" + textNodeType + "</code><br><br>" +
-
-        "<strong>DOM Update:</strong><br>" +
-        "The animal zone headings, borders, and background colours were beautifully updated using JavaScript.";
+      document.getElementById("heroCards").innerHTML =
+        hero1.describeHero() +
+        hero2.describeHero() +
+        hero3.describeHero() +
+        hero4.describeHero();
     }
   </script>
 

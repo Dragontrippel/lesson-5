@@ -1,106 +1,163 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>My Text Fixer Tool</title>
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
-
+  <title>School Event Data Viewer</title>
+ 
   <style>
-    body { background: #fff7e6; }
-    h1, h3 { color: #d35400; }
-    .box { background: white; color: #d35400; }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f7ff;
+      color: #222222;
+      text-align: center;
+    }
+ 
+    .event-card {
+      width: 520px;
+      background-color: white;
+      border: 3px solid #3b82f6;
+      border-radius: 18px;
+      margin: 40px auto;
+      padding: 25px;
+      box-shadow: 0 0 18px #93c5fd;
+    }
+ 
+    h1 {
+      color: #1d4ed8;
+    }
+ 
+    button {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+ 
+    button:hover {
+      background-color: #1e40af;
+    }
+ 
+    .info-box {
+      background-color: #eff6ff;
+      border: 2px dashed #60a5fa;
+      border-radius: 12px;
+      margin-top: 18px;
+      padding: 15px;
+      text-align: left;
+      line-height: 1.7;
+    }
+ 
+    #status {
+      color: #16a34a;
+      font-weight: bold;
+      font-size: 18px;
+    }
+ 
+    #jsonOutput {
+      color: #7c2d12;
+      font-size: 14px;
+      word-wrap: break-word;
+    }
   </style>
 </head>
-
+ 
 <body>
-<div class="container py-4">
-
-  <h1 class="mb-1">My Text Fixer Tool</h1>
-  <p class="text-muted mb-4">Check types, convert values, find and replace words, and catch errors!</p>
-
-
-  <div class="card mb-4">
-    <div class="card-body">
-      <h3 class="card-title">What Type Is It?</h3>
-      <button class="btn btn-warning" onclick="checkTypes()">Check Data Types</button>
-      <div id="typeResult" class="box p-3 mt-3 rounded">Click the button to check the types!</div>
+ 
+  <div class="event-card">
+ 
+    <h1>School Event Data Viewer</h1>
+ 
+    <p>
+      Click the button to load school event details using JSON and asynchronous JavaScript.
+    </p>
+ 
+    <button onclick="showSchoolEvent()">Load Event Details</button>
+ 
+    <div class="info-box">
+      <h2>Loading Status</h2>
+      <p id="status">Waiting to load event data...</p>
     </div>
-  </div>
-
-
-  <div class="card mb-4">
-    <div class="card-body">
-      <h3 class="card-title">Convert Data Types</h3>
-      <button class="btn btn-warning" onclick="convertTypes()">Convert Values</button>
-      <div id="convertResult" class="box p-3 mt-3 rounded">Click the button to convert values!</div>
+ 
+    <div class="info-box">
+      <h2>Event Details</h2>
+      <p id="eventDetails"></p>
     </div>
-  </div>
-
-
-  <div class="card mb-4">
-    <div class="card-body">
-      <h3 class="card-title">Fix My Sentence</h3>
-      <p>Sentence: I like maths because maths is fun.</p>
-      <button class="btn btn-warning" onclick="replaceText()">Replace Word</button>
-      <div id="replaceResult" class="box p-3 mt-3 rounded">Click the button to replace a word!</div>
+ 
+    <div class="info-box">
+      <h2>JSON Text Output</h2>
+      <p id="jsonOutput"></p>
     </div>
+ 
   </div>
+ 
+  <script>
+ 
 
-
-  <div class="card mb-4">
-    <div class="card-body">
-      <h3 class="card-title">Error Catcher</h3>
-      <button class="btn btn-warning" onclick="catchError()">Test Error Catcher</button>
-      <div id="errorResult" class="box p-3 mt-3 rounded">Click the button to test the error catcher!</div>
-    </div>
-  </div>
-
-</div>
-
-<script>
-  function checkTypes() {
-    var name = "Riya";
-    var score = 95;
-    var isReady = true;
-
-    document.getElementById("typeResult").innerHTML =
-      "Name: " + typeof name + "<br>" +
-      "Score: " + typeof score + "<br>" +
-      "Is Ready: " + typeof isReady;
-  }
-
-  function convertTypes() {
-    var marksText = "88";
-    var marksNumber = Number(marksText);
-    var age = 12;
-    var ageText = String(age);
-
-    document.getElementById("convertResult").innerHTML =
-      '"88" as a number: ' + marksNumber + "<br>" +
-      "Type: " + typeof marksNumber + "<br><br>" +
-      "12 as text: " + ageText + "<br>" +
-      "Type: " + typeof ageText;
-  }
-
-  function replaceText() {
-    var sentence = "I like maths because maths is fun.";
-    var newSentence = sentence.replace("maths", "coding");
-
-    document.getElementById("replaceResult").innerHTML =
-      "Original: " + sentence + "<br><br>" +
-      "Fixed: " + newSentence;
-  }
-
-  function catchError() {
-    try {
-      var result = totalMarks + 10;
-      document.getElementById("errorResult").innerHTML = "Result: " + result;
+    function showLoadingMessage(message) {
+      document.getElementById("status").innerHTML = message;
     }
-    catch(error) {
-      document.getElementById("errorResult").innerHTML =
-        "Oops! An error was caught: " + error.message;
-    }
-  }
-</script>
 
+    function fetchSchoolEventData(callback) {
+ 
+      callback("Loading school event data... Please wait.");
+ 
+      return new Promise(function(resolve) {
+ 
+
+        setTimeout(function() {
+ 
+
+          let schoolEvent = {
+            eventName: "Christmas Party",
+            date: "25 december 2026",
+            time: "8:30 AM",
+            venue: "School Auditorium",
+            coordinator: "Sir Van den maagdenburg",
+            participants: 120,
+            isRegistrationOpen: true
+          };
+ 
+          resolve(schoolEvent);
+ 
+        }, 2000);
+      });
+    }
+ 
+
+    async function showSchoolEvent() {
+ 
+      let eventData = await fetchSchoolEventData(showLoadingMessage);
+ 
+      document.getElementById("status").innerHTML = "Event data loaded successfully!";
+ 
+      let jsonText = JSON.stringify(eventData);
+ 
+
+      let parsedEvent = JSON.parse(jsonText);
+ 
+
+      let eventMessage = "";
+      eventMessage = eventMessage + "Event Name: " + parsedEvent.eventName + "<br>";
+      eventMessage = eventMessage + "Date: " + parsedEvent.date + "<br>";
+      eventMessage = eventMessage + "Time: " + parsedEvent.time + "<br>";
+      eventMessage = eventMessage + "Venue: " + parsedEvent.venue + "<br>";
+      eventMessage = eventMessage + "Coordinator: " + parsedEvent.coordinator + "<br>";
+      eventMessage = eventMessage + "Participants: " + parsedEvent.participants + "<br>";
+ 
+      if (parsedEvent.isRegistrationOpen === true) {
+        eventMessage = eventMessage + "Registration Status: Open";
+      } else {
+        eventMessage = eventMessage + "Registration Status: Closed";
+      }
+ 
+      document.getElementById("eventDetails").innerHTML = eventMessage;
+      document.getElementById("jsonOutput").innerHTML = jsonText;
+    }
+ 
+  </script>
+ 
 </body>
 </html>
