@@ -1,39 +1,33 @@
-# My Library Book Organiser (ACP starter, DSCM2L1). Python 3 standard library only.
-# Run it in Google Colab (one cell) or as library_organiser.py. It runs now; do TODO 1 to TODO 4 in order.
-# Lines marked (given) are done for you.
 
-# (given) A: the books on the class library shelf today.
 books = ["Matilda", "The Jungle Book", "Charlotte's Web", "Holes"]
 
-# TODO 1: add "Wonder" to the end of books, then remove
-#   "The Jungle Book" only if it is in the list, then sort books from A to Z.
-#   Check: "Books: 4 ["Charlotte's Web", 'Holes', 'Matilda', 'Wonder']".
-print("Books:", len(books), books)
-print("First:", books[0], "| Last:", books[-1])               # (given) B
+books.append("Wonder")
+if "The Jungle Book" in books:
+    books.remove("The Jungle Book")
+books.sort()
 
-# (given) C: the shelf code of each book, in the same order as the sorted list.
+print("Books:", len(books), books)
+print("First:", books[0], "| Last:", books[-1])
+
 shelves = ["C1", "H2", "M1", "W3"]
 
-# TODO 2: make a dictionary called shelf_of that maps each
-#   book to the shelf code at the same position (use zip, then dict).
-#   Check: "Shelf map: {"Charlotte's Web": 'C1', 'Holes': 'H2', 'Matilda': 'M1', 'Wonder': 'W3'}".
-shelf_of = {}  # (given) placeholder: replace this line
+
+shelf_of = dict(zip(books, shelves))
+
 print("Shelf map:", shelf_of)
 
 
 def where_is(book):
     """Return the shelf code, or a message if the library does not have the book."""
-    # TODO 3: return the shelf code for book, or
-    #   "Not in this library" when the book is not a key (use get with a default).
-    #   Check: "Holes -> H2" and "Dune -> Not in this library".
-    return "?"  # (given) placeholder: replace this line
+
+    return shelf_of.get(book, "Not in this library")
 
 
-for title in ["Holes", "Dune"]:                                # (given) D
+for title in ["Holes", "Dune"]:  # (given) D
     print(title, "->", where_is(title))
 
-librarian = {"name": "Ms. Paula", "desk": "Front"}             # (given) E
-# TODO 4: change "desk" to "Reading Room", add the key
-#   "books_today" with the number of books (use len), then print librarian.
-#   Check: "Librarian: {'name': 'Ms. Paula', 'desk': 'Reading Room', 'books_today': 4}".
+librarian = {"name": "Ms. Paula", "desk": "Front"}  # (given) E
 
+librarian["desk"] = "Reading Room"
+librarian["books_today"] = len(books)
+print("Librarian:", librarian)
