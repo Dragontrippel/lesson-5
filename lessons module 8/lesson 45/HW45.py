@@ -24,3 +24,4 @@ print(jerry.introduce())
 print(tom.charge(50))    
 print(tom.charge(30))         
 
+print(tom.charge(16))
